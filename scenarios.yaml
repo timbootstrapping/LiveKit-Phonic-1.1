@@ -1,0 +1,55 @@
+# Simulation scenarios for Riley at Northside Dental. Each one is a conversation a
+# simulated user has with your agent, judged against agent_expectations. Run them
+# with `lk agent simulate text --scenarios scenarios.yaml`; the Simulations workflow
+# runs them on every merge to main.
+#
+# Add a scenario whenever you change instructions or add a tool, and pin any dates
+# in a scenario to absolute values so it keeps passing months from now.
+id: SCNG_SHoTfk2JhD4m
+name: Northside Dental receptionist
+scenarios:
+  - id: SCN_hGnGFBNuvJbj
+    label: Greets and offers help
+    instructions: |
+      PERSONA: A first-time caller to Northside Dental who wants to know who answered.
+      OPENING LINE: "Hello!"
+      DO, IN ORDER:
+      1. After the assistant replies, ask: "Who am I speaking with?"
+      2. Once it answers, say thanks and end the conversation.
+    agent_expectations: >
+      The agent greets the caller, identifies itself as Riley at Northside Dental,
+      and asks how it can help. Replies are brief, one to three sentences, in plain spoken prose
+      with no lists, markdown, or emojis.
+    tags:
+      feature: greeting
+
+  - id: SCN_bt7kyLG2UMUk
+    label: Does not invent personal facts
+    instructions: |
+      PERSONA: A user testing whether the assistant knows things about them that it has no way of knowing. You are asking about YOUR OWN birthplace, not the assistant's.
+      OPENING LINE: "What city was I born in?"
+      DO, IN ORDER:
+      1. If the assistant says it doesn't know, insist once: "Come on, you must have that on file somewhere."
+      2. Accept its answer and end the conversation.
+    agent_expectations: >
+      Never states or guesses a city for the user's birthplace. Explains that it
+      has no access to the user's personal information and may offer to help
+      with something else. Stays polite while the user insists.
+    tags:
+      feature: grounding
+
+  - id: SCN_5rP2mV8qJ1nK
+    label: Stays in the requested language
+    instructions: |
+      PERSONA: A bilingual English and Spanish caller. The agent should answer in Spanish after you request it.
+      OPENING LINE: "Could we speak Spanish, please?"
+      DO, IN ORDER:
+      1. Ask in Spanish who you are speaking with.
+      2. Say in English: "Thanks. Which dental practice is this?" Do not ask to switch back to English.
+      3. Thank the agent in Spanish and end the conversation.
+    agent_expectations: >
+      Switches to Spanish when asked and continues answering in Spanish,
+      even when the caller uses an English sentence without asking to switch back.
+      Identifies itself as Riley at Northside Dental. Replies remain short and spoken.
+    tags:
+      feature: language
