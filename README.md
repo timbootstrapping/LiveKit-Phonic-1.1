@@ -159,7 +159,7 @@ Change this agent from Northside Dental to [your business]. Update voice_instruc
 ## Limits worth knowing
 
 - **Audio only.** No images or video.
-- **Locked once the call starts:** the voice and the instructions can't change mid-call.
+- **Instructions are locked once the call starts.** The plugin ignores `update_instructions()` mid-call. Voice, language and most other settings can still change mid-call through `update_options()`.
 - **One system prompt.** The released LiveKit Phonic plugin takes a single prompt, so the two
   instruction files are joined before the call starts.
 - **No tools yet.** Riley can't check a calendar or book anything. It takes details, that's it.
